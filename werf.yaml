@@ -17,7 +17,7 @@ shell:
 image: app
 from: alpine:3.18
 import:
-  image: build
-  add: /goapp
-  to: /goapp
-  after: install
+  - image: build
+    add: /goapp
+    to: /goapp
+    after: install
