@@ -1,23 +1,23 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: nginx
+  name: k8s-zero-to-hero
   labels:
-    app: nginx
+    app: k8s-zero-to-hero
 spec:
   replicas: 3
   selector:
     matchLabels:
-      app: nginx
+      app: k8s-zero-to-hero
   template:
     metadata:
       labels:
-        app: nginx
+        app: k8s-zero-to-hero
     spec:
       imagePullSecrets:
         - name: registrysecret
       containers:
-        - name: nginx
+        - name: k8s-zero-to-hero
           image: {{ .Values.werf.image.app }}
           command: ["/goapp"]
           ports:
