@@ -1,0 +1,44 @@
+replicaCount: 3
+
+imagePullSecrets:
+  - name: registrysecret
+
+containerPort: 8080
+
+env:
+  GIN_MODE: release
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 32Mi
+  limits:
+    # No CPU limit on purpose: it only causes throttling; requests drive scheduling.
+    memory: 128Mi
+
+probes:
+  path: /ping
+
+securityContext:
+  runAsUser: 65534
+  runAsGroup: 65534
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: true
+  className: nginx
+  annotations: {}
+  host: k8s-zero-to-hero.test
+  path: /
+  # tls:
+  #   - secretName: k8s-zero-to-hero-tls
+  #     hosts:
+  #       - k8s-zero-to-hero.test
+  tls: []
+
+podDisruptionBudget:
+  enabled: true
+  maxUnavailable: 1

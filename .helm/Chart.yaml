@@ -1,0 +1,5 @@
+apiVersion: v2
+name: k8s-zero-to-hero
+description: Go/Gin web app deployed with werf
+type: application
+version: 0.1.0

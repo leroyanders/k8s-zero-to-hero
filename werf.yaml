@@ -26,7 +26,9 @@ import:
     add: /goapp
     to: /goapp
     after: install
-docker:
-  WORKDIR: /
-  ENTRYPOINT: ["/goapp"]
-  EXPOSE: "8080"
+imageSpec:
+  config:
+    user: "65534:65534"
+    workingDir: /
+    entrypoint: ["/goapp"]
+    expose: ["8080/tcp"]
