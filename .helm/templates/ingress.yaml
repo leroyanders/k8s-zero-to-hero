@@ -1,0 +1,19 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: k8s-zero-to-hero
+  labels:
+    app: k8s-zero-to-hero
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: k8s-zero-to-hero.test
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: k8s-zero-to-hero
+                port:
+                  name: http
