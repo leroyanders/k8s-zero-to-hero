@@ -19,6 +19,5 @@ spec:
       containers:
         - name: k8s-zero-to-hero
           image: {{ .Values.werf.image.app }}
-          command: ["/goapp"]
           ports:
-            - containerPort: 80
+            - containerPort: 8080
